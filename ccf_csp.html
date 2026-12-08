@@ -3,1212 +3,353 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CCF CSP 认证原题与洛谷刷题题单</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>CCF CSP 300+ 冲刺题单（按难度从低到高）</title>
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --easy-bg: #dcfce7;
+      --easy-text: #166534;
+      --med-bg: #fef3c7;
+      --med-text: #92400e;
+      --hard-bg: #fee2e2;
+      --hard-text: #991b1b;
     }
-    .badge-lvl-0 { background-color: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
-    .badge-lvl-1 { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .badge-lvl-2 { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-    .badge-lvl-3 { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge-lvl-4 { background-color: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
-    .badge-lvl-5 { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .card-transition { transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-    .card-transition:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-text {
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 110px;
+      text-align: right;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .section-header {
+      padding: 14px 20px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.done { background: #f8fafc; }
+    tr.done a {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.easy { background: var(--easy-bg); color: var(--easy-text); }
+    .badge.medium { background: var(--med-bg); color: var(--med-text); }
+    .badge.hard { background: var(--hard-bg); color: var(--hard-text); }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Top Header Banner -->
-  <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium mb-2">
-            <span>📘 CCF CSP 认证备考专版</span>
-            <span>·</span>
-            <span>按难度从低到高排序</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            CCF CSP 原题与洛谷刷题题单
-          </h1>
-          <p class="mt-1.5 text-sm text-slate-300 max-w-3xl">
-            涵盖历年高频 <a href="https://www.cspro.org/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-300 hover:text-white">CCF CSP 计算机软件能力认证</a> 真题与洛谷（Luogu）CSP 真题题库，并为每道题配套同类型的洛谷练习题。支持难度阶梯筛选、考点检索与本地刷题进度打卡。
-          </p>
-        </div>
-
-        <!-- Progress Card -->
-        <div class="bg-slate-800/80 backdrop-blur border border-slate-700 rounded-xl p-4 min-w-[240px]">
-          <div class="flex items-center justify-between text-xs text-slate-300 mb-1.5">
-            <span>备考刷题进度</span>
-            <span id="progress-text" class="font-semibold text-indigo-300">0 / 0 已完成 (0%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="mt-2.5 flex items-center justify-between text-xs text-slate-400">
-            <span id="target-score-hint">当前预估能力：起步阶段</span>
-            <button id="reset-progress-btn" type="button" class="text-slate-400 hover:text-rose-400 underline transition-colors">重置打卡</button>
-          </div>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <h1>CCF CSP 计算机软件能力认证刷题清单（难度由低到高）</h1>
+      <div class="subtitle">目标：稳拿 T1/T2 200分 + 攻克 T3/T4 冲击 300+ 分 ｜ 进度自动保存在本地浏览器</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">已完成 0 / 48</div>
       </div>
-
-      <!-- Navigation Tabs & Quick Start Actions -->
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
-        <div class="flex flex-wrap gap-2">
-          <button id="tab-btn-problems" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white shadow-sm transition-all">
-            📚 阶梯刷题题单（低 → 高）
-          </button>
-          <button id="tab-btn-cpp" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1.5">
-            <span>🛠️ C++ 语法与 STL 速查复健</span>
-          </button>
-          <button id="tab-btn-strategy" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
-            🧭 认证考情与洛谷刷题指南
-          </button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-quick-next" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-sm transition-all flex items-center gap-1.5">
-            <span>⚡ 快速开始：下一道待刷题</span>
-          </button>
-        </div>
+      <div class="controls">
+        <button class="btn active" data-filter="all">全部题目</button>
+        <button class="btn" data-filter="easy">简单（保底 200）</button>
+        <button class="btn" data-filter="medium">中等（冲 300 核心）</button>
+        <button class="btn" data-filter="hard">困难（冲 350+）</button>
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索题号、标题或第几次..." />
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-    <!-- Notice Box on CCF CSP Exam Types -->
-    <div class="mb-6 bg-indigo-50/90 border border-indigo-200 rounded-xl p-4 text-sm text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="space-y-1">
-        <div class="font-semibold text-indigo-950 flex items-center gap-1.5">
-          <span>💡 备考说明：为什么统一用洛谷题单刷题？</span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <strong>1. 考试定位：</strong>CCF CSP 计算机软件能力认证面向高校学生与开发者（5道题 / 4小时 / 满分500分），成绩常用于保研机试、考研复试及 <a href="https://www.ccf.org.cn/Focus/2024-11-28/835205.shtml" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline hover:text-indigo-900">CCSP 竞赛选拔</a>。
-          <br />
-          <strong>2. 题库选择：</strong>CCF CSP 真题版权归属 <a href="https://www.cspro.org/" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline hover:text-indigo-900">CCF CSP 官方模拟考试系统</a>（报名后可用兑换码模拟）；<strong><a href="https://www.luogu.com.cn/problem/list?tag=342" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline hover:text-indigo-900">洛谷（Luogu）</a></strong>收录了全部 CSP-J/S 官方真题与考点一致的经典原题，因此本页面统一以洛谷题目作为练习入口，并为每道题额外配套一道同类型洛谷练习，按<strong>难度从低到高（Lv.1 → Lv.5）</strong>完成整合。
-        </p>
-      </div>
-    </div>
-
-    <!-- VIEW 1: Problem List View -->
-    <section id="view-problems" class="space-y-6">
-
-      <!-- Filter & Control Bar -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <!-- Search Input -->
-          <div class="lg:col-span-2">
-            <label for="search-input" class="block text-xs font-medium text-slate-500 mb-1">搜索题目编号 / 名称 / 算法考点</label>
-            <input id="search-input" type="text" placeholder="例如：202312、前缀和、大模拟、线段树、P11232..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <!-- Difficulty Level Filter -->
-          <div>
-            <label for="difficulty-filter" class="block text-xs font-medium text-slate-500 mb-1">难度阶梯筛选</label>
-            <select id="difficulty-filter" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="ALL">全部难度 (Lv.0 语法复健 → Lv.5)</option>
-              <option value="0">Lv.0 C++语法与STL复健 (考前热身必刷)</option>
-              <option value="1">Lv.1 入门签到 (对应 T1 / 保底100分)</option>
-              <option value="2">Lv.2 普及- 基础算法 (对应 T2 / 冲200分)</option>
-              <option value="3">Lv.3 普及/提高- 工程大模拟 (对应 T3 / 冲300分)</option>
-              <option value="4">Lv.4 提高+ 图论与DP (对应 T4 / 冲400分)</option>
-              <option value="5">Lv.5 省选/NOI- 压轴进阶 (对应 T5 / 冲450+)</option>
-            </select>
-          </div>
-
-          <!-- Sort Direction & Status -->
-          <div>
-            <label for="sort-select" class="block text-xs font-medium text-slate-500 mb-1">排序方式与状态</label>
-            <select id="sort-select" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="DIFF_ASC">难度从低到高 (Lv.1 → Lv.5 默认)</option>
-              <option value="DIFF_DESC">难度从高到低 (Lv.5 → Lv.1)</option>
-              <option value="UNSOLVED_FIRST">未完成优先 (按难度递增)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Quick Difficulty Tier Pills -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="text-slate-500 font-medium mr-1">快速定位难度段：</span>
-            <button type="button" data-tier="ALL" class="tier-pill px-2.5 py-1 rounded-full font-medium bg-slate-900 text-white">全部 (<span id="count-all">0</span>)</button>
-            <button type="button" data-tier="0" class="tier-pill px-2.5 py-1 rounded-full font-medium badge-lvl-0">Lv.0 C++语法复健 (<span id="count-lvl-0">0</span>)</button>
-            <button type="button" data-tier="1" class="tier-pill px-2.5 py-1 rounded-full font-medium badge-lvl-1">Lv.1 入门/T1 (<span id="count-lvl-1">0</span>)</button>
-            <button type="button" data-tier="2" class="tier-pill px-2.5 py-1 rounded-full font-medium badge-lvl-2">Lv.2 普及-/T2 (<span id="count-lvl-2">0</span>)</button>
-            <button type="button" data-tier="3" class="tier-pill px-2.5 py-1 rounded-full font-medium badge-lvl-3">Lv.3 大模拟/T3 (<span id="count-lvl-3">0</span>)</button>
-            <button type="button" data-tier="4" class="tier-pill px-2.5 py-1 rounded-full font-medium badge-lvl-4">Lv.4 提高+/T4 (<span id="count-lvl-4">0</span>)</button>
-            <button type="button" data-tier="5" class="tier-pill px-2.5 py-1 rounded-full font-medium badge-lvl-5">Lv.5 压轴/T5 (<span id="count-lvl-5">0</span>)</button>
-          </div>
-          <div class="text-xs text-slate-500">
-            当前展示 <strong id="visible-count" class="text-slate-800">0</strong> 道精选真题与同源原题
-          </div>
-        </div>
-      </div>
-
-      <!-- Problem Table / Cards Container -->
-      <div id="problems-container" class="space-y-4"></div>
-
-    </section>
-
-    <!-- VIEW 2: Exam Strategy & Winter Guide -->
-    <section id="view-strategy" class="hidden space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 inline-block px-2.5 py-1 rounded-md mb-2">第一阶段 · 稳拿 200 分</div>
-          <h2 class="text-lg font-bold text-slate-900">攻克 T1 签到 + T2 前缀和/差分</h2>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-            根据 <a href="https://www.ccf.org.cn/ccsp/bkzq/zlfx/2024-05-08/821466.shtml" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">CCF CSP 满分选手经验分享</a>，T1 考察基础语法与循环计数（15分钟内拿满）；T2 极高频考察<strong>一维/二维前缀和、差分数组、二分查找、哈希集合</strong>。做完本清单 Lv.1 与 Lv.2 即可稳拿 200 分。
-          </p>
-        </div>
-
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 inline-block px-2.5 py-1 rounded-md mb-2">第二阶段 · 突破 300 分分水岭</div>
-          <h2 class="text-lg font-bold text-slate-900">死磕 T3 工程大模拟与文本解析</h2>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-            CCF CSP 的 T3 是能否上 300 分的分水岭（如 <code>202112-3 登机牌条码</code>、<code>202012-3 带配额的文件系统</code>、<code>201912-3 化学方程式</code>）。核心不考冷门算法，而是考察 <code>std::map</code>、字符串分割、状态机与模块化函数设计。
-          </p>
-        </div>
-
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 inline-block px-2.5 py-1 rounded-md mb-2">第三阶段 · 冲刺 350~450+ 分</div>
-          <h2 class="text-lg font-bold text-slate-900">T4/T5 图论、DP 与子任务骗分</h2>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-            根据 <a href="https://www.ccf.org.cn/ccsp/bkzq/zlfx/2026-03-11/861587.shtml" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">CCF CSP 高分备考指南</a>，CSP 采用类 IOI 赛制（每题最多可提交 32 次，取最高分且无罚时）。即使 T4/T5 想不出线段树或状压 DP 正解，务必针对 20%~50% 的特殊性质写暴力 DFS、最短路或简单 DP 拿满部分分！
-          </p>
-        </div>
-      </div>
-
-
-      <!-- University Policy Table (Xidian, HDU, XJTU, BUAA, CSU, CHD) -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-200 bg-indigo-50/60">
-          <h3 class="text-base font-bold text-indigo-950">🎓 西电、杭电等高校考研/推免复试对 CCF CSP 成绩官方认可政策</h3>
-          <p class="text-xs text-slate-600 mt-0.5">以下政策与折算公式均整理自各高校计算机学院官方发布的硕士研究生复试录取工作方案（点击右侧链接可查看原文件）</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
-                <th class="py-3 px-4 border-b">高校及学院</th>
-                <th class="py-3 px-4 border-b">适用环节</th>
-                <th class="py-3 px-4 border-b">官方免机试条件与分数折算规则</th>
-                <th class="py-3 px-4 border-b">官方文件链接</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 text-slate-700">
-              <tr>
-                <td class="py-3 px-4 font-semibold text-slate-900">西安电子科技大学 (计算机学院)</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-medium">复试免机试+折算</span></td>
-                <td class="py-3 px-4"><strong>300分(含)以上免机试</strong>，公式：<code>min(V/500 + 0.3, 1) × 100</code>（考300分折算为<strong>90分</strong>，350分折算为<strong>100分满分</strong>）</td>
-                <td class="py-3 px-4"><a href="https://m.kaoyan.cn/news/258114" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">西电2025复试方案 ↗</a></td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-slate-900">杭州电子科技大学 (计算机学院)</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-medium">综合面试指定材料</span></td>
-                <td class="py-3 px-4">综合面试（占复试总评60%）要求装订提交5份材料，第(6)项明确点名提供 <strong>CCF CSP 认证成绩</strong>或 PAT 成绩</td>
-                <td class="py-3 px-4"><a href="https://m.juyingonline.com/upload/202403/28/202403281553362603.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">杭电复试实施细则PDF ↗</a></td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-slate-900">西安交通大学 (计算机学院)</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-medium">复试免机试+折算</span></td>
-                <td class="py-3 px-4"><strong>350分(含)以上免机试</strong>，公式：<code>min(V/500 + 0.1, 1) × 100</code>（考350分折算为80分，450分折算为100分）</td>
-                <td class="py-3 px-4"><a href="http://www.cs.xjtu.edu.cn/info/1233/3559.htm" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">西交大2025复试细则 ↗</a></td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-slate-900">中南大学 (计算机学院)</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-medium">免机试或取最高分</span></td>
-                <td class="py-3 px-4"><strong>300分(含)以上免机试</strong>，公式：<code>min(S/500 + 0.2, 1) × 100</code>（300分折80分）；也可参加现场机试并<strong>取最高分</strong></td>
-                <td class="py-3 px-4"><a href="https://cse.csu.edu.cn/__local/0/9F/19/85CBB47F057D929043345C021A2_3BEA4F26_41872.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">中南2026复试方案PDF ↗</a></td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-slate-900">北京航空航天大学 (计算机学院)</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-medium">推免/统考机试折算</span></td>
-                <td class="py-3 px-4">持有 CCF-CSP 成绩（C/C++）可提交《C语言上机考试成绩折算协议书》及成绩单申请免机试</td>
-                <td class="py-3 px-4"><a href="https://scse.buaa.edu.cn/__local/F/FD/5F/0504D2E6F11E4B3BB7D259402E2_3BE369BE_636D1.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">北航推免复试方案PDF ↗</a></td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-semibold text-slate-900">长安大学 (信息工程学院)</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-medium">复试机试替代</span></td>
-                <td class="py-3 px-4"><strong>CCF CSP ≥ 150分</strong>即可自愿申请替代复试中的《计算机基础编程能力机试》环节</td>
-                <td class="py-3 px-4"><a href="https://it.chd.edu.cn/info/1013/1383.htm" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">长安大学复试机试说明 ↗</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: C++ Syntax & STL Recovery Cheat Sheet -->
-    <section id="view-cpp" class="hidden space-y-6">
-      <div class="bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 border border-purple-800/50 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/20 border border-purple-400/30 text-purple-200 mb-2">
-              专为久未写 C++ 的考生设计 · 考前 3 天速成复健
-            </span>
-            <h2 class="text-xl sm:text-2xl font-bold">🛠️ C++ 语法复健与 CCF CSP 高频 STL 模板速查</h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
-              CCF CSP 考场支持 C++14/17 标准，且允许携带纸质资料。复健核心不是背冷门语法，而是熟练掌握 <strong>万能头文件、快读、6大 STL 容器（vector / string / set / map / queue / priority_queue）与 sort 自定义排序</strong>。
-            </p>
-          </div>
-          <button id="btn-jump-lv0" type="button" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-sm shrink-0 transition-colors">
-            👉 立即去刷 8 道 Lv.0 语法复健题
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Card 1: Universal Template & I/O -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">1. 考场起手万能模板与输入输出（防 TLE 必写）</h3>
-            <span class="text-xs text-purple-700 bg-purple-50 px-2 py-0.5 rounded font-medium">对应洛谷 P1001 / P1308</span>
-          </div>
-          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed"><code>#include &lt;bits/stdc++.h&gt; // 一行包含所有标准库与STL容器
-using namespace std;
-typedef long long ll;    // CSP T2-T5 极易爆 int，求和一律用 ll
-
-int main() {
-    // 关闭同步流：加速 cin/cout，数据量 10^5 以上必加！
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int n;
-    if (!(cin &gt;&gt; n)) return 0;
-    // 读取含空格的整行字符串（如 T3 文本解析）
-    string line;
-    getline(cin &gt;&gt; ws, line); // ws 自动吃掉前导换行符
-    return 0;
-}</code></pre>
-        </div>
-
-        <!-- Card 2: vector & sort & struct -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">2. 动态数组 vector、去重与结构体多关键字排序</h3>
-            <span class="text-xs text-purple-700 bg-purple-50 px-2 py-0.5 rounded font-medium">对应洛谷 P1059 / P1093</span>
-          </div>
-          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed"><code>struct Node {
-    int id, score;
-};
-vector&lt;int&gt; a = {5, 2, 5, 1, 3};
-// 1. 升序排序 + 原地去重（CSP 离散化与统计常客）
-sort(a.begin(), a.end());
-a.erase(unique(a.begin(), a.end()), a.end());
-
-// 2. 二分查找：第一个 &gt;= x 的位置
-int idx = lower_bound(a.begin(), a.end(), 3) - a.begin();
-
-// 3. Lambda 自定义排序：分数降序，同分按 id 升序
-vector&lt;Node&gt; stu = {{1, 90}, {2, 95}, {3, 90}};
-sort(stu.begin(), stu.end(), [](const Node&amp; x, const Node&amp; y) {
-    if (x.score != y.score) return x.score &gt; y.score;
-    return x.id &lt; y.id;
-});</code></pre>
-        </div>
-
-        <!-- Card 3: map & set -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">3. 哈希表 map 与集合 set（T1 计数 &amp; T2 稀疏坐标）</h3>
-            <span class="text-xs text-purple-700 bg-purple-50 px-2 py-0.5 rounded font-medium">对应洛谷 P3370 / P1097</span>
-          </div>
-          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed"><code>// 1. 统计词频或数字出现次数
-unordered_map&lt;string, int&gt; cnt; // O(1) 均摊，需要有序则用 map
-cnt["apple"]++;
-for (const auto&amp; [word, c] : cnt) {
-    // 遍历键值对
-}
-
-// 2. 二维稀疏坐标存在性判断（如 201912-2 回收站选址）
-// 注意：pair 可以直接放进 set，但不能直接放进默认 unordered_set
-set&lt;pair&lt;int, int&gt;&gt; pts;
-pts.insert({10, 20});
-if (pts.count({10, 20})) { /* 坐标存在 */ }</code></pre>
-        </div>
-
-        <!-- Card 4: stringstream, queue & priority_queue -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">4. 字符串分割 stringstream 与优先队列（小根堆）</h3>
-            <span class="text-xs text-purple-700 bg-purple-50 px-2 py-0.5 rounded font-medium">对应洛谷 P1540 / P1090</span>
-          </div>
-          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed"><code>// 1. T3 大模拟必备：按空格或指定分隔符切分字符串
-string s = "cmd -a arg1 -b arg2", token;
-stringstream ss(s);
-while (ss &gt;&gt; token) { /* 依次拿到每个单词 */ }
-// 若按 '/' 分割路径（如 201604-3）：while(getline(ss, token, '/'))
-
-// 2. 优先队列（默认大根堆，Dijkstra 与合并果子需用小根堆）
-priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; min_pq;
-min_pq.push(10);
-int top_val = min_pq.top();
-min_pq.pop();</code></pre>
-        </div>
-      </div>
-    </section>
-
-    </main>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-12 py-5 text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>
-        核心数据源：<a href="https://www.luogu.com.cn/problem/list?tag=342" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">洛谷 CSP 真题题库</a> · <a href="https://www.cspro.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">CCF CSP 官方认证门户</a>
-      </div>
-      <div>
-        点击题目卡片左侧复选框即可保存本地刷题进度
-      </div>
-    </div>
-  </footer>
+    <div id="listContainer"></div>
+  </div>
 
   <script>
-    // Complete dataset of CCF CSP problems with Luogu practice problems sorted by difficultyScore (low -> high)
-    const PROBLEMS_DATA = [
-      // ==================== LEVEL 0: C++ 语法与 STL 考前复健 (8道精选) ====================
-      {
-        id: "cpp-warmup-1",
-        diffLevel: 0,
-        diffScore: 1,
-        diffLabel: "Lv.0 C++语法复健 (输入输出与循环)",
-        ccfCode: "C++复健 01：标准输入输出 (cin/cout)、条件分支与基本循环",
-        ccfUrl: "https://www.luogu.com.cn/problem/P1001",
-        luoguTitle: "P1046 [NOIP 2005 普及组] 陶陶摘苹果",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1046",
-        luoguTitle2: "P1035 [NOIP 2002 普及组] 级数求和",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1035",
-        tags: ["cin/cout", "for循环", "一维数组"],
-        note: "【复健第一步】找回 C++ 编译运行手感：练习 #include <bits/stdc++.h>、using namespace std;、数组定义与 for 循环遍历；配合洛谷 P1035 级数求和练习循环终止条件。"
-      },
-      {
-        id: "cpp-warmup-2",
-        diffLevel: 0,
-        diffScore: 2,
-        diffLabel: "Lv.0 C++语法复健 (string字符串操作)",
-        ccfCode: "C++复健 02：std::string 拼接、反转、字符 ASCII 码转换",
-        ccfUrl: "https://www.luogu.com.cn/problem/P1914",
-        luoguTitle: "P1914 小书童——凯撒密码",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1914",
-        luoguTitle2: "P1307 [NOIP 2011 普及组] 数字反转",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1307",
-        tags: ["std::string", "std::reverse", "字符运算"],
-        note: "【复健第二步】熟悉 C++ 字符串：掌握 s.size()、下标访问、字符加减 ('a' + (c - 'a' + n) % 26) 与 std::reverse；洛谷 P1307 数字反转可巩固字符串与整数互转。"
-      },
-      {
-        id: "cpp-warmup-3",
-        diffLevel: 0,
-        diffScore: 3,
-        diffLabel: "Lv.0 C++语法复健 (getline与字符串查找)",
-        ccfCode: "C++复健 03：整行读取 getline、大小写转换与 s.find() 匹配",
-        ccfUrl: "https://www.luogu.com.cn/problem/P1308",
-        luoguTitle: "P1308 [NOIP 普及组] 统计单词数",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1308",
-        luoguTitle2: "P5015 [NOIP 2018 普及组] 标题统计",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P5015",
-        tags: ["getline", "tolower", "stringstream"],
-        note: "【T3文本模拟基础】练习用 getline(cin, s) 读取含空格的整行文本，使用 tolower() 统一大小写，或用 stringstream 按空格切分单词；P5015 标题统计是同类入门题。"
-      },
-      {
-        id: "cpp-warmup-4",
-        diffLevel: 0,
-        diffScore: 4,
-        diffLabel: "Lv.0 C++语法复健 (vector与排序去重)",
-        ccfCode: "C++复健 04：std::vector 动态数组、std::sort 与 unique 去重",
-        ccfUrl: "https://www.luogu.com.cn/problem/P1059",
-        luoguTitle: "P1059 [NOIP 普及组] 明明的随机数",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1059",
-        luoguTitle2: "P1102 A-B 数对",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1102",
-        tags: ["std::vector", "std::sort", "std::unique"],
-        note: "【CSP T1/T2高频】练习 vector 的 push_back()，以及排序+去重三连：sort(v.begin(), v.end()); v.erase(unique(v.begin(), v.end()), v.end())；P1102 A-B 数对练习排序后双指针计数。"
-      },
-      {
-        id: "cpp-warmup-5",
-        diffLevel: 0,
-        diffScore: 5,
-        diffLabel: "Lv.0 C++语法复健 (struct与自定义排序)",
-        ccfCode: "C++复健 05：struct 结构体定义与 sort 自定义比较函数 (cmp / lambda)",
-        ccfUrl: "https://www.luogu.com.cn/problem/P1093",
-        luoguTitle: "P1093 [NOIP 普及组] 奖学金",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1093",
-        luoguTitle2: "P1012 [NOIP 1998 提高组] 拼数",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1012",
-        tags: ["struct结构体", "自定义cmp", "多关键字排序"],
-        note: "【CSP T1/T2/T3必考】几乎每次认证都会考按多个条件排序（如总分降序、同分按编号升序），P1093 奖学金 + P1012 拼数 可彻底找回 struct + cmp 肌肉记忆。"
-      },
-      {
-        id: "cpp-warmup-6",
-        diffLevel: 0,
-        diffScore: 6,
-        diffLabel: "Lv.0 C++语法复健 (map与set容器)",
-        ccfCode: "C++复健 06：std::map / unordered_map 键值映射与 std::set 集合",
-        ccfUrl: "https://www.luogu.com.cn/problem/P3370",
-        luoguTitle: "P3370 【模板】字符串哈希 (可直接用 set/map 练习)",
-        luoguUrl: "https://www.luogu.com.cn/problem/P3370",
-        luoguTitle2: "P1923 【深基9.例4】求第 k 小的数",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1923",
-        tags: ["std::map", "std::set", "哈希计数"],
-        note: "【T1-T3核心容器】掌握 mp[key]++ 统计频次、st.insert(x) 自动去重排序、st.count(x) 判存；配合 P1923 求第 k 小的数巩固容器的查找与排序能力。"
-      },
-      {
-        id: "cpp-warmup-7",
-        diffLevel: 0,
-        diffScore: 7,
-        diffLabel: "Lv.0 C++语法复健 (stack栈与queue队列)",
-        ccfCode: "C++复健 07：std::queue 先进先出队列与 std::stack 后进先出栈",
-        ccfUrl: "https://www.luogu.com.cn/problem/P1540",
-        luoguTitle: "P1540 [NOIP 提高组] 机器翻译",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1540",
-        luoguTitle2: "P1739 表达式括号匹配",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1739",
-        tags: ["std::queue", "std::stack", "括号匹配"],
-        note: "【模拟与BFS基础】注意 C++ 的 pop() 不返回元素，需先取 q.front() 或 st.top() 再调用 pop()；P1739 表达式括号匹配是栈的最典型应用。"
-      },
-      {
-        id: "cpp-warmup-8",
-        diffLevel: 0,
-        diffScore: 8,
-        diffLabel: "Lv.0 C++语法复健 (priority_queue与前缀和)",
-        ccfCode: "C++复健 08：std::priority_queue 优先队列（小根堆）与一维前缀和",
-        ccfUrl: "https://www.luogu.com.cn/problem/P1090",
-        luoguTitle: "P1090 [NOIP 提高组] 合并果子",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1090",
-        luoguTitle2: "P8218 【深进1.例1】求区间和",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P8218",
-        tags: ["priority_queue", "小根堆 greater<int>", "一维前缀和"],
-        note: "【衔接T2与T4桥梁】练习 priority_queue<int, vector<int>, greater<int>> 定义小根堆（合并果子与 Dijkstra 必用）；P8218 求区间和是标准的一维前缀和模板。"
-      },
+    const problems = [
+      // 简单（按通过率从高到低）
+      { id: 3411, title: "灰度直方图", session: "第22次", rate: "74.39%", diff: "easy" },
+      { id: 4509, title: "归一化处理", session: "第26次", rate: "71.59%", diff: "easy" },
+      { id: 5081, title: "重复局面", session: "第30次", rate: "68.43%", diff: "easy" },
+      { id: 4006, title: "数组推导", session: "第23次", rate: "67.29%", diff: "easy" },
+      { id: 4891, title: "现值计算", session: "第28次", rate: "67.14%", diff: "easy" },
+      { id: 5719, title: "词频统计", session: "第33次", rate: "63.37%", diff: "easy" },
+      { id: 5415, title: "仓库规划", session: "第32次", rate: "54.78%", diff: "easy" },
+      { id: 4280, title: "序列查询", session: "第24次", rate: "51.81%", diff: "easy" },
+      { id: 5016, title: "田地丈量", session: "第29次", rate: "47.11%", diff: "easy" },
+      { id: 5416, title: "因子化简", session: "第32次", rate: "38.96%", diff: "easy" },
+      { id: 5017, title: "垦田计划", session: "第29次", rate: "36.17%", diff: "easy" },
+      { id: 4455, title: "出行计划", session: "第25次", rate: "33.10%", diff: "easy" },
+      { id: 4510, title: "寻宝！大冒险！", session: "第26次", rate: "28.48%", diff: "easy" },
+      { id: 4281, title: "序列查询新解", session: "第24次", rate: "24.42%", diff: "easy" },
+      { id: 5082, title: "矩阵运算", session: "第30次", rate: "24.28%", diff: "easy" },
+      { id: 4892, title: "训练计划", session: "第28次", rate: "22.82%", diff: "easy" },
 
-      // ==================== LEVEL 1: 入门签到 (T1 / CSP-J T1) ====================
-      {
-        id: "csp-202406-1",
-        diffLevel: 1,
-        diffScore: 10,
-        diffLabel: "Lv.1 入门签到 (T1 / 简单)",
-        ccfCode: "202406-1 矩阵重塑（其一）",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P5660 [CSP-J 2019] 数字游戏",
-        luoguUrl: "https://www.luogu.com.cn/problem/P5660",
-        luoguTitle2: "P5731 【深基5.习6】蛇形方阵",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P5731",
-        tags: ["数组遍历", "二维坐标映射", "签到题"],
-        note: "第34次 CCF CSP T1 原题考察一维下标 i*m+j 转新矩阵 r*c 的二维坐标映射；洛谷 P5660 数字游戏与 P5731 蛇形方阵可把二维数组下标运算练熟。"
-      },
-      {
-        id: "csp-201312-1",
-        diffLevel: 1,
-        diffScore: 12,
-        diffLabel: "Lv.1 入门签到 (T1 / 简单)",
-        ccfCode: "201312-1 出现次数最多的数 / 202403-1 词频统计",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P11227 [CSP-J 2024] 扑克牌",
-        luoguUrl: "https://www.luogu.com.cn/problem/P11227",
-        luoguTitle2: "P1097 [NOIP 2007 提高组] 统计数字",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1097",
-        tags: ["哈希表", "桶计数", "去重统计"],
-        note: "T1 高频考点：使用数组桶或 std::map 统计元素频次并处理并列最小值；洛谷 P11227 扑克牌 与 P1097 统计数字 是同一类频次统计题。"
-      },
-      {
-        id: "csp-201712-1",
-        diffLevel: 1,
-        diffScore: 15,
-        diffLabel: "Lv.1 入门签到 (T1 / 简单)",
-        ccfCode: "201712-1 最小差值 / 201409-1 相邻数对",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P14357 [CSP-J 2025] 拼数",
-        luoguUrl: "https://www.luogu.com.cn/problem/P14357",
-        luoguTitle2: "P1068 [NOIP 2009 普及组] 分数线划定",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1068",
-        tags: ["排序", "相邻元素比较", "贪心入门"],
-        note: "2017年 T1 原题：将数组排序后遍历相邻元素差值即可 O(n log n) 解决；洛谷 P14357 拼数 与 P1068 分数线划定 可同时练习排序与多关键字处理。"
-      },
-      {
-        id: "csp-202312-1",
-        diffLevel: 1,
-        diffScore: 18,
-        diffLabel: "Lv.1 入门签到 (T1 / 简单)",
-        ccfCode: "202312-1 仓库规划 / 202212-1 现值计算",
-        ccfUrl: "https://blog.csdn.net/weixin_64084409/article/details/138590706",
-        luoguTitle: "P8813 [CSP-J 2022] 乘方",
-        luoguUrl: "https://www.luogu.com.cn/problem/P8813",
-        luoguTitle2: "P1205 [USACO1.2] 方块转换 Transformations",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1205",
-        tags: ["多重循环", "多维坐标比较", "防溢出"],
-        note: "T1 常考多维坐标全维偏序枚举与幂次溢出判断；洛谷 P8813 乘方 练习防 int 溢出，P1205 方块转换 练习矩阵旋转与坐标变换。"
-      },
-      {
-        id: "csp-202112-1",
-        diffLevel: 1,
-        diffScore: 20,
-        diffLabel: "Lv.1 入门签到 (T1 / 简单)",
-        ccfCode: "202112-1 序列查询 / 201912-1 报数",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P7071 [CSP-J 2020] 优秀的拆分",
-        luoguUrl: "https://www.luogu.com.cn/problem/P7071",
-        luoguTitle2: "P2670 [NOIP 2015 普及组] 扫雷游戏",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P2670",
-        tags: ["数学分段", "位运算基础", "二维数组遍历"],
-        note: "T1 常考分段区间求和与基本数位拆分，切忌逐个枚举大整数导致超时；洛谷 P7071 优秀的拆分 与 P2670 扫雷游戏 是同类入门题。"
-      },
-      {
-        id: "csp-201812-1",
-        diffLevel: 1,
-        diffScore: 23,
-        diffLabel: "Lv.1 入门签到 (T1 / 简单)",
-        ccfCode: "201812-1 小明上学 / 202012-1 期末预测之安全指数",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P7909 [CSP-J 2021] 分糖果",
-        luoguUrl: "https://www.luogu.com.cn/problem/P7909",
-        luoguTitle2: "P1996 约瑟夫问题",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1996",
-        tags: ["分支模拟", "取模运算", "区间余数极值"],
-        note: "2018年 T1/T2 的经典周期取模问题，搭配洛谷 P7909 分糖果 练习区间取模最大化；P1996 约瑟夫问题 练习环形取模模拟。"
-      },
+      // 中等（按通过率从高到低）
+      { id: 3414, title: "校门外的树", session: "第22次", rate: "43.17%", diff: "medium" },
+      { id: 5299, title: "梯度求解", session: "第31次", rate: "35.25%", diff: "medium" },
+      { id: 4007, title: "非零段划分", session: "第23次", rate: "32.33%", diff: "medium" },
+      { id: 4893, title: "JPEG 解码", session: "第28次", rate: "31.43%", diff: "medium" },
+      { id: 3298, title: "期末预测之最佳阈值", session: "第21次", rate: "31.11%", diff: "medium" },
+      { id: 4457, title: "计算资源调度器", session: "第25次", rate: "26.54%", diff: "medium" },
+      { id: 5083, title: "解压缩", session: "第30次", rate: "25.90%", diff: "medium" },
+      { id: 3413, title: "DHCP服务器", session: "第22次", rate: "25.58%", diff: "medium" },
+      { id: 3289, title: "Markdown渲染器", session: "第19次", rate: "23.76%", diff: "medium", defaultDone: true },
+      { id: 4008, title: "脉冲神经网络", session: "第23次", rate: "21.90%", diff: "medium" },
+      { id: 5721, title: "化学方程式配平", session: "第33次", rate: "20.70%", diff: "medium" },
+      { id: 5722, title: "十滴水", session: "第33次", rate: "19.48%", diff: "medium" },
+      { id: 4282, title: "登机牌条码", session: "第24次", rate: "18.67%", diff: "medium" },
+      { id: 4701, title: "防疫大数据", session: "第27次", rate: "11.76%", diff: "medium" },
+      { id: 5417, title: "树上搜索", session: "第32次", rate: "9.62%", diff: "medium" },
+      { id: 4511, title: "角色授权", session: "第26次", rate: "7.37%", diff: "medium" },
+      { id: 5018, title: "LDAP", session: "第29次", rate: "6.40%", diff: "medium" },
 
-      // ==================== LEVEL 2: 普及- 基础算法与小模拟 (T2 / CSP-J T2 / CSP-S T1) ====================
-      {
-        id: "csp-201312-2",
-        diffLevel: 2,
-        diffScore: 30,
-        diffLabel: "Lv.2 普及- 基础算法 (T2 / 简单~中等)",
-        ccfCode: "201312-2 ISBN号码 / 201712-2 游戏",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P9748 [CSP-J 2023] 小苹果",
-        luoguUrl: "https://www.luogu.com.cn/problem/P9748",
-        luoguTitle2: "P1328 [NOIP 2014 提高组] 生活大爆炸版石头剪刀布",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1328",
-        tags: ["约瑟夫环", "队列模拟", "字符串校验"],
-        note: "T2 常考报数淘汰类问题（如 201712-2 游戏）；洛谷 P9748 小苹果 的隔项淘汰递推与 P1328 石头剪刀布 的规则模拟都是必练项。"
-      },
-      {
-        id: "csp-201412-2",
-        diffLevel: 2,
-        diffScore: 34,
-        diffLabel: "Lv.2 普及- 基础算法 (T2 / 中等)",
-        ccfCode: "201412-2 Z字形扫描 / 202212-3 JPEG解码（子问题）",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P7072 [CSP-J 2020] 直播获奖",
-        luoguUrl: "https://www.luogu.com.cn/problem/P7072",
-        luoguTitle2: "P1216 [USACO1.5] 数字三角形 Number Triangles",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1216",
-        tags: ["方向数组", "矩阵扫描", "桶排维护"],
-        note: "Z 字形扫描与矩阵模拟是 T2/T3 的常见子问题：按方向数组沿对角线遍历；洛谷 P7072 直播获奖 练习边扫边维护，P1216 数字三角形 练习矩阵路径遍历。"
-      },
-      {
-        id: "csp-201809-2",
-        diffLevel: 2,
-        diffScore: 37,
-        diffLabel: "Lv.2 普及- 基础算法 (T2 / 中等)",
-        ccfCode: "201809-2 买菜 / 201912-2 回收站选址",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P1047 [NOIP 普及组] 校门外的树",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1047",
-        luoguTitle2: "P1803 线段覆盖 / 凌乱的yyy",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1803",
-        tags: ["区间交并", "哈希坐标", "双指针扫描"],
-        note: "区间重合统计与二维稀疏坐标哈希查找（std::set<pair<int,int>>）是 T2 常客（如 201912-2 回收站选址）；洛谷 P1047 与 P1803 是同类的区间处理题。"
-      },
-      {
-        id: "csp-202104-2",
-        diffLevel: 2,
-        diffScore: 40,
-        diffLabel: "Lv.2 普及- 基础算法 (T2 / 中等)",
-        ccfCode: "202012-2 期末预测之最佳阈值 / 202104-2 邻域均值",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P5661 [CSP-J 2019] 公交换乘",
-        luoguUrl: "https://www.luogu.com.cn/problem/P5661",
-        luoguTitle2: "P2004 领地选择",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P2004",
-        tags: ["一维前缀和", "二维前缀和", "时间窗口队列"],
-        note: "【必刷核心】CCF CSP 的 T2 高频考察前缀和：一维前缀和配合排序，二维前缀和用容斥公式；洛谷 P5661 公交换乘 与 P2004 领地选择 正好覆盖这两个模板。"
-      },
-      {
-        id: "csp-202203-2",
-        diffLevel: 2,
-        diffScore: 43,
-        diffLabel: "Lv.2 普及- 基础算法 (T2 / 中等)",
-        ccfCode: "202203-2 出行计划 / 202109-2 非零段划分 / 202112-2 序列查询新解",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P9749 [CSP-J 2023] 公路",
-        luoguUrl: "https://www.luogu.com.cn/problem/P9749",
-        luoguTitle2: "P2367 语文成绩",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P2367",
-        tags: ["差分数组", "贪心策略", "整除分块"],
-        note: "【T2满分杀手锏】暴力枚举每次查询 O(nq) 只能拿部分分，将询问转化为区间加减（差分数组）即可 O(n+q) 拿满；洛谷 P9749 公路 与 P2367 语文成绩 都是差分模板题。"
-      },
-      {
-        id: "csp-202303-2",
-        diffLevel: 2,
-        diffScore: 46,
-        diffLabel: "Lv.2 普及- 基础算法 (T2 / 中等)",
-        ccfCode: "202303-2 垦田计划 / 202312-2 因子化简",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P11231 [CSP-S 2024] 决斗",
-        luoguUrl: "https://www.luogu.com.cn/problem/P11231",
-        luoguTitle2: "P1182 数列分段 Section II",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1182",
-        tags: ["二分答案", "贪心匹配", "质因数分解"],
-        note: "垦田计划是典型的「最小化最大耗时」二分答案模板题；洛谷 P11231 决斗 练习贪心匹配，P1182 数列分段 是最标准的二分答案入门。"
-      },
-      {
-        id: "csp-202212-2",
-        diffLevel: 2,
-        diffScore: 49,
-        diffLabel: "Lv.2 普及- 基础算法 (T2 / 中等)",
-        ccfCode: "202212-2 训练计划",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P9752 [CSP-S 2023] 密码锁",
-        luoguUrl: "https://www.luogu.com.cn/problem/P9752",
-        luoguTitle2: "P1113 杂务",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1113",
-        tags: ["拓扑排序", "最早/最晚开始时间", "状态枚举"],
-        note: "202212-2 训练计划考察依赖关系下的最早开始时间（正推）与最晚开始时间（逆推）；洛谷 P9752 密码锁 练习状态枚举，P1113 杂务 是拓扑排序模板。"
-      },
-
-      // ==================== LEVEL 3: 普及/提高- 工程大模拟与核心算法 (T3 / CSP-J T3 / CSP-S T2) ====================
-      {
-        id: "csp-201604-3",
-        diffLevel: 3,
-        diffScore: 55,
-        diffLabel: "Lv.3 普及/提高- 工程模拟 (T3 / 中等)",
-        ccfCode: "201604-3 路径解析 / 201803-3 URL映射",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P7911 [CSP-J 2021] 网络连接",
-        luoguUrl: "https://www.luogu.com.cn/problem/P7911",
-        luoguTitle2: "P1098 [NOIP 2007 提高组] 字符串的展开",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1098",
-        tags: ["字符串分割", "栈模拟目录", "IP格式校验"],
-        note: "201604-3 路径解析考察 . 与 .. 的栈式处理与多斜杠归一化；洛谷 P7911 网络连接 训练高强度 IP:Port 字符串校验，P1098 字符串的展开 训练字符串解析。"
-      },
-      {
-        id: "csp-201812-3",
-        diffLevel: 3,
-        diffScore: 58,
-        diffLabel: "Lv.3 普及/提高- 工程模拟 (T3 / 中等偏难)",
-        ccfCode: "201812-3 CIDR合并 / 202104-3 DHCP服务器",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P7912 [CSP-J 2021] 小熊的果篮",
-        luoguUrl: "https://www.luogu.com.cn/problem/P7912",
-        luoguTitle2: "P1563 [NOIP 2016 提高组] 玩具谜题",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1563",
-        tags: ["IP位运算", "区间链表合并", "协议状态机"],
-        note: "网络协议模拟是 T3 最爱出的题型之一（CIDR 合并、DHCP 服务器），需熟练把 IP 转为 32 位无符号整数处理；洛谷 P7912 与 P1563 可练习复杂规则模拟。"
-      },
-      {
-        id: "csp-201903-2",
-        diffLevel: 3,
-        diffScore: 62,
-        diffLabel: "Lv.3 普及/提高- 表达式与模拟 (T3 / 中等偏难)",
-        ccfCode: "201903-2 二十四点 / 202309-3 梯度求解",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P8815 [CSP-J 2022] 逻辑表达式",
-        luoguUrl: "https://www.luogu.com.cn/problem/P8815",
-        luoguTitle2: "P1449 后缀表达式",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1449",
-        tags: ["表达式树", "单调栈/双栈", "后缀表达式"],
-        note: "202309-3 梯度求解考察后缀表达式建树求偏导；洛谷 P8815 逻辑表达式 与 P1449 后缀表达式 覆盖表达式求值的两种主流写法。"
-      },
-      {
-        id: "csp-201912-3",
-        diffLevel: 3,
-        diffScore: 66,
-        diffLabel: "Lv.3 普及/提高- 工程大模拟 (T3 / 困难)",
-        ccfCode: "201912-3 化学方程式 / 202403-3 化学方程式配平",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P9750 [CSP-J 2023] 一元二次方程",
-        luoguUrl: "https://www.luogu.com.cn/problem/P9750",
-        luoguTitle2: "P1022 计算器的改良",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1022",
-        tags: ["递归括号解析", "高斯消元", "精细大模拟"],
-        note: "T3 经典大模拟：核心是解析嵌套括号中的原子个数；洛谷 P9750 一元二次方程 练习精细的数学模拟，P1022 计算器的改良 练习表达式解析。"
-      },
-      {
-        id: "csp-201312-3",
-        diffLevel: 3,
-        diffScore: 69,
-        diffLabel: "Lv.3 普及/提高- 核心数据结构 (T3 / 困难)",
-        ccfCode: "201312-3 最大的矩形 / 202406-3 文本分词",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P11232 [CSP-S 2024] 超速检测",
-        luoguUrl: "https://www.luogu.com.cn/problem/P11232",
-        luoguTitle2: "P5788 【模板】单调栈",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P5788",
-        tags: ["单调栈", "二分+区间选点", "优先队列"],
-        note: "201312-3 最大的矩形 是单调栈 O(n) 模板题；洛谷 P11232 超速检测 结合物理公式二分与贪心区间覆盖，P5788 单调栈 是最直接的模板练习。"
-      },
-      {
-        id: "csp-202012-3",
-        diffLevel: 3,
-        diffScore: 73,
-        diffLabel: "Lv.3 普及/提高- 工程大模拟 (T3 / 困难)",
-        ccfCode: "202012-3 带配额的文件系统 / 202312-3 树上搜索",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P9754 [CSP-S 2023] 结构体",
-        luoguUrl: "https://www.luogu.com.cn/problem/P9754",
-        luoguTitle2: "P1160 队列安排",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1160",
-        tags: ["树形目录模拟", "内存对齐模拟", "缓存替换策略"],
-        note: "T3 常考系统级工程模拟：目录树配额回滚、树上搜索、缓存模拟；洛谷 P9754 结构体 练习内存对齐，P1160 队列安排 练习链表模拟。"
-      },
-      {
-        id: "csp-202112-3",
-        diffLevel: 3,
-        diffScore: 75,
-        diffLabel: "Lv.3 普及/提高- 工程大模拟 (T3 / 困难)",
-        ccfCode: "202112-3 登机牌条码 / 202305-3 解压缩",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P7075 [CSP-S 2020] 儒略日",
-        luoguUrl: "https://www.luogu.com.cn/problem/P7075",
-        luoguTitle2: "P1067 [NOIP 2009 普及组] 多项式输出",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1067",
-        tags: ["编码解码模拟", "历法大模拟", "模块化编程"],
-        note: "如果能在考场上独立调出洛谷 P7075 儒略日 或 P1067 多项式输出 这类边界繁多的模拟题，你的第三题工程实现能力就已具备满分水准。"
-      },
-
-      // ==================== LEVEL 4: 提高+ 图论、动态规划与树结构 (T4 / CSP-S T2-T3) ====================
-      {
-        id: "csp-201703-4",
-        diffLevel: 4,
-        diffScore: 80,
-        diffLabel: "Lv.4 提高+ 图论与生成树 (T4 / 中等~困难)",
-        ccfCode: "201812-4 数据中心 / 201703-4 地铁修建 / 201412-4 最优灌溉",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P14362 [CSP-S 2025] 道路修复",
-        luoguUrl: "https://www.luogu.com.cn/problem/P14362",
-        luoguTitle2: "P3366 【模板】最小生成树",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P3366",
-        tags: ["最小生成树 Kruskal", "并查集", "瓶颈生成树"],
-        note: "【T4最稳拿分题型】数据中心、地铁修建、最优灌溉都是直接的 Kruskal 最小生成树模板题；洛谷 P14362 道路修复 与 P3366 最小生成树 为同一模板。"
-      },
-      {
-        id: "csp-201712-4",
-        diffLevel: 4,
-        diffScore: 83,
-        diffLabel: "Lv.4 提高+ 最短路与分层图 (T4 / 困难)",
-        ccfCode: "201712-4 行车路线 / 201609-4 交通规划",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P9751 [CSP-J 2023] 旅游巴士 / P5663 加工零件",
-        luoguUrl: "https://www.luogu.com.cn/problem/P9751",
-        luoguTitle2: "P4779 【模板】单源最短路径（标准版）",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P4779",
-        tags: ["Dijkstra 最短路", "分层图最短路", "同余最短路"],
-        note: "201712-4 行车路线考察大道与小道疲劳度状态下的分层图 Dijkstra；洛谷 P9751 旅游巴士（模 k 同余最短路）与 P4779 单源最短路一脉相承。"
-      },
-      {
-        id: "csp-202104-4",
-        diffLevel: 4,
-        diffScore: 86,
-        diffLabel: "Lv.4 提高+ 动态规划 (T4 / 困难)",
-        ccfCode: "202104-4 校门外的树 / 202406-4 货物调度 / 201612-4 压缩编码",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P5662 [CSP-J 2019] 纪念品 / P11233 [CSP-S 2024] 染色",
-        luoguUrl: "https://www.luogu.com.cn/problem/P5662",
-        luoguTitle2: "P1880 [NOI 1995] 石子合并",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1880",
-        tags: ["区间DP", "完全背包", "约数容斥DP"],
-        note: "201612-4 压缩编码是经典的区间 DP，202406-4 考察背包 DP；洛谷 P5662 纪念品（完全背包）与 P1880 石子合并（区间 DP）正好对应。"
-      },
-      {
-        id: "csp-201703-5",
-        diffLevel: 4,
-        diffScore: 89,
-        diffLabel: "Lv.4 提高+ 搜索与区间贪心 (T4~T5 / 困难)",
-        ccfCode: "201703-5 引水入城 / 202009-3 点亮数字人生",
-        ccfUrl: "https://blog.csdn.net/m0_53641110/article/details/127044090",
-        luoguTitle: "P1514 [NOIP 提高组] 引水入城 (100%同名原题)",
-        luoguUrl: "https://www.luogu.com.cn/problem/P1514",
-        luoguTitle2: "P1223 排队接水",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1223",
-        tags: ["记忆化搜索", "BFS连通性", "区间覆盖DP"],
-        note: "201703-5 引水入城 直接源自洛谷 P1514 同名原题：先用 BFS 判断可达性，再转化为最少的线段覆盖整个区间；P1223 排队接水 练习基础贪心。"
-      },
-
-      // ==================== LEVEL 5: 省选/NOI- 高级数据结构与复合算法 (T4难题 & T5) ====================
-      {
-        id: "csp-202303-4",
-        diffLevel: 5,
-        diffScore: 93,
-        diffLabel: "Lv.5 省选/NOI- 高级数据结构 (T4~T5 / 极难)",
-        ccfCode: "202012-5 星际旅行 / 202112-4 磁盘文件操作 / 202303-4 星际网络II",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P8818 [CSP-S 2022] 策略游戏",
-        luoguUrl: "https://www.luogu.com.cn/problem/P8818",
-        luoguTitle2: "P3372 【模板】线段树 1",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P3372",
-        tags: ["线段树懒标记", "离散化", "ST表/RMQ"],
-        note: "T4/T5 高频考察线段树区间修改与询问（星际旅行、磁盘文件操作、星际网络II、宝藏）。考场建议先写暴力拿 30~50 分，再写线段树。"
-      },
-      {
-        id: "csp-202312-5",
-        diffLevel: 5,
-        diffScore: 97,
-        diffLabel: "Lv.5 省选/NOI- 压轴挑战 (T5 / 极难)",
-        ccfCode: "202312-5 彩色路径 / 202012-4 食材运输 / 202305-5 闪耀巡航",
-        ccfUrl: "https://blog.csdn.net/qq_45123552/article/details/135997410",
-        luoguTitle: "P9755 [CSP-S 2023] 种树 / P17831 [CSP-S 2026] 能量水晶",
-        luoguUrl: "https://www.luogu.com.cn/problem/P17831",
-        luoguTitle2: "P1896 [SCOI 2005] 互不侵犯",
-        luoguUrl2: "https://www.luogu.com.cn/problem/P1896",
-        tags: ["状态压缩DP", "折半搜索 Meet-in-the-middle", "树形DP+二分"],
-        note: "202312-5 彩色路径 分档极清晰：二维 DP 得 20 分，状压 DP 得 50 分，折半搜索得 100 分；洛谷 P9755 种树 与 P1896 互不侵犯 可练习状压与树形 DP。"
-      }
+      // 困难（按通过率从高到低）
+      { id: 3221, title: "最佳文章", session: "第5次", rate: "52.68%", diff: "hard" },
+      { id: 3300, title: "食材运输", session: "第21次", rate: "44.24%", diff: "hard" },
+      { id: 3296, title: "密信与计数", session: "第20次", rate: "36.84%", diff: "hard" },
+      { id: 4459, title: "博弈论与石子合并", session: "第25次", rate: "28.50%", diff: "hard" },
+      { id: 4010, title: "箱根山岳险天下", session: "第23次", rate: "28.07%", diff: "hard" },
+      { id: 5019, title: "星际网络II", session: "第29次", rate: "18.93%", diff: "hard" },
+      { id: 3301, title: "星际旅行", session: "第21次", rate: "16.67%", diff: "hard" },
+      { id: 4512, title: "光线追踪", session: "第26次", rate: "15.09%", diff: "hard" },
+      { id: 4458, title: "通信系统管理", session: "第25次", rate: "14.20%", diff: "hard" },
+      { id: 4703, title: "高维亚空间超频物质变压缩技术", session: "第27次", rate: "12.99%", diff: "hard" },
+      { id: 4702, title: "吉祥物投票", session: "第27次", rate: "9.06%", diff: "hard" },
+      { id: 5419, title: "彩色路径", session: "第32次", rate: "8.80%", diff: "hard" },
+      { id: 5020, title: "施肥", session: "第29次", rate: "2.99%", diff: "hard" },
+      { id: 4284, title: "极差路径", session: "第24次", rate: "2.70%", diff: "hard" },
+      { id: 5300, title: "阴阳龙", session: "第31次", rate: "2.63%", diff: "hard" }
     ];
 
-    // State management with safe localStorage wrapper
-    const STORAGE_KEY = "ccf_csp_winter_solved_v1";
-    let solvedSet = new Set();
-
-    function loadProgress() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            solvedSet = new Set(parsed);
-          }
-        }
-      } catch (e) {
-        // Ignore storage error in restricted iframe
-      }
+    const STORAGE_KEY = "ccf_csp_acwing_done_v1";
+    let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!saved) {
+      saved = {};
+      problems.forEach(p => { if (p.defaultDone) saved[p.id] = true; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
     }
 
-    function saveProgress() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(solvedSet)));
-      } catch (e) {
-        // Ignore storage error
-      }
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    const sections = [
+      { key: "easy", title: "一、简单题（对应考试 T1 / T2，保底 200 分）", badge: "简单" },
+      { key: "medium", title: "二、中等题（对应考试 T3 大模拟 / T4 中档，冲击 300 分核心）", badge: "中等" },
+      { key: "hard", title: "三、困难题（对应考试 T4 / T5 压轴，冲击 350+ 分）", badge: "困难" }
+    ];
+
+    function updateProgress() {
+      const doneCount = problems.filter(p => saved[p.id]).length;
+      const pct = Math.round((doneCount / problems.length) * 100);
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `已完成 ${doneCount} / ${problems.length} (${pct}%)`;
     }
 
-    function updateProgressBar() {
-      const total = PROBLEMS_DATA.length;
-      const done = solvedSet.size;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    function render() {
+      const container = document.getElementById("listContainer");
+      container.innerHTML = "";
 
-      document.getElementById("progress-text").textContent = `${done} / ${total} 已完成 (${pct}%)`;
-      document.getElementById("progress-bar").style.width = `${pct}%`;
+      sections.forEach(sec => {
+        if (currentFilter !== "all" && currentFilter !== sec.key) return;
 
-      const hintEl = document.getElementById("target-score-hint");
-      if (done === 0) {
-        hintEl.textContent = "当前预估能力：起步阶段（建议从 Lv.1 开始）";
-      } else if (pct < 35) {
-        hintEl.textContent = "当前预估认证分数：100 ~ 180 分（夯实 T1-T2）";
-      } else if (pct < 65) {
-        hintEl.textContent = "当前预估认证分数：200 ~ 260 分（稳拿前两题）";
-      } else if (pct < 85) {
-        hintEl.textContent = "当前预估认证分数：280 ~ 340 分（突破大模拟）";
-      } else {
-        hintEl.textContent = "当前预估认证分数：350 ~ 450+ 分（冲击前 1%）";
-      }
-    }
+        const filtered = problems.filter(p => {
+          if (p.diff !== sec.key) return false;
+          if (!searchQuery) return true;
+          const q = searchQuery.toLowerCase();
+          return String(p.id).includes(q) || p.title.toLowerCase().includes(q) || p.session.includes(q);
+        });
 
-    function updateTierCounts() {
-      document.getElementById("count-all").textContent = PROBLEMS_DATA.length;
-      for (let lvl = 0; lvl <= 5; lvl++) {
-        const count = PROBLEMS_DATA.filter(p => p.diffLevel === lvl).length;
-        const el = document.getElementById(`count-lvl-${lvl}`);
-        if (el) el.textContent = count;
-      }
-    }
+        if (filtered.length === 0) return;
 
-    function renderProblems() {
-      const query = document.getElementById("search-input").value.trim().toLowerCase();
-      const diffFilter = document.getElementById("difficulty-filter").value;
-      const sortMode = document.getElementById("sort-select").value;
-
-      let filtered = PROBLEMS_DATA.filter(item => {
-        if (diffFilter !== "ALL" && String(item.diffLevel) !== diffFilter) {
-          return false;
-        }
-        if (query) {
-          const hay = `${item.ccfCode} ${item.luoguTitle} ${item.luoguTitle2 || ""} ${item.tags.join(" ")} ${item.note}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      filtered.sort((a, b) => {
-        if (sortMode === "DIFF_ASC") {
-          return a.diffScore - b.diffScore;
-        } else if (sortMode === "DIFF_DESC") {
-          return b.diffScore - a.diffScore;
-        } else if (sortMode === "UNSOLVED_FIRST") {
-          const aSolved = solvedSet.has(a.id) ? 1 : 0;
-          const bSolved = solvedSet.has(b.id) ? 1 : 0;
-          if (aSolved !== bSolved) return aSolved - bSolved;
-          return a.diffScore - b.diffScore;
-        }
-        return a.diffScore - b.diffScore;
-      });
-
-      document.getElementById("visible-count").textContent = filtered.length;
-      const container = document.getElementById("problems-container");
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-xl border border-slate-200 p-10 text-center text-slate-500">
-            没有找到匹配的题目，请尝试清除搜索关键词或切换筛选条件。
+        const secDone = filtered.filter(p => saved[p.id]).length;
+        const card = document.createElement("div");
+        card.className = "section";
+        card.innerHTML = `
+          <div class="section-header">
+            <span>${sec.title}</span>
+            <span style="font-size:13px;color:var(--muted)">${secDone} / ${filtered.length}</span>
           </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px">状态</th>
+                <th style="width:80px">题号</th>
+                <th>题目名称（点击直达 AcWing）</th>
+                <th style="width:100px">场次</th>
+                <th style="width:90px">通过率</th>
+                <th style="width:80px">难度</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(p => `
+                <tr class="${saved[p.id] ? "done" : ""}">
+                  <td><input type="checkbox" data-id="${p.id}" ${saved[p.id] ? "checked" : ""}></td>
+                  <td>#${p.id}</td>
+                  <td><a href="https://www.acwing.com/problem/content/${p.id}/" target="_blank" rel="noopener">${p.title}</a></td>
+                  <td>${p.session}</td>
+                  <td>${p.rate}</td>
+                  <td><span class="badge ${p.diff}">${sec.badge}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
         `;
-        return;
-      }
-
-      container.innerHTML = filtered.map((item, idx) => {
-        const isSolved = solvedSet.has(item.id);
-        const badgeClass = `badge-lvl-${item.diffLevel}`;
-
-        const tagsHtml = item.tags.map(t =>
-          `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-medium">${t}</span>`
-        ).join("");
-
-        return `
-          <div class="card-transition bg-white rounded-xl border ${isSolved ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-5 shadow-sm">
-            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-              <div class="flex items-start gap-3.5 flex-1">
-                <input
-                  type="checkbox"
-                  data-problem-id="${item.id}"
-                  ${isSolved ? "checked" : ""}
-                  class="problem-checkbox mt-1 h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
-                  title="标记为已刷"
-                />
-                <div class="space-y-2 flex-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeClass}">
-                      ${item.diffLabel} · 难度指数 ${item.diffScore}
-                    </span>
-                    ${tagsHtml}
-                  </div>
-
-                  <div class="text-base font-bold text-slate-900 ${isSolved ? 'line-through text-slate-400' : ''}">
-                    CCF CSP 历年真题：<a href="${item.ccfUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 underline decoration-slate-300">${item.ccfCode}</a>
-                  </div>
-
-                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    ${item.note}
-                  </p>
-                </div>
-              </div>
-
-              <!-- Direct Action Links to Luogu -->
-              <div class="flex flex-col sm:flex-row lg:flex-col gap-2 min-w-[270px] lg:border-l lg:border-slate-100 lg:pl-4">
-                <a href="${item.luoguUrl}" target="_blank" rel="noopener noreferrer"
-                   class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs font-semibold transition-colors">
-                  <span class="truncate pr-2">🏔️ 洛谷：${item.luoguTitle}</span>
-                  <span class="text-indigo-600 shrink-0">去刷题 ↗</span>
-                </a>
-                ${item.luoguUrl2 ? `
-                <a href="${item.luoguUrl2}" target="_blank" rel="noopener noreferrer"
-                   class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-semibold transition-colors">
-                  <span class="truncate pr-2">🏔️ 同类型：${item.luoguTitle2}</span>
-                  <span class="text-emerald-700 shrink-0">去刷题 ↗</span>
-                </a>` : ""}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // Event bindings
-    document.addEventListener("DOMContentLoaded", () => {
-      loadProgress();
-      updateTierCounts();
-      updateProgressBar();
-      renderProblems();
-
-      document.getElementById("search-input").addEventListener("input", renderProblems);
-      document.getElementById("difficulty-filter").addEventListener("change", renderProblems);
-      document.getElementById("sort-select").addEventListener("change", renderProblems);
-
-      // Delegate checkbox toggle
-      document.getElementById("problems-container").addEventListener("change", (e) => {
-        const target = e.target;
-        if (target && target.classList.contains("problem-checkbox")) {
-          const pid = target.getAttribute("data-problem-id");
-          if (target.checked) {
-            solvedSet.add(pid);
-          } else {
-            solvedSet.delete(pid);
-          }
-          saveProgress();
-          updateProgressBar();
-          renderProblems();
-        }
+        container.appendChild(card);
       });
 
-      // Quick tier filter pills
-      document.querySelectorAll(".tier-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const tier = btn.getAttribute("data-tier");
-          document.getElementById("difficulty-filter").value = tier;
-          renderProblems();
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", e => {
+          const id = e.target.getAttribute("data-id");
+          saved[id] = e.target.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          updateProgress();
+          render();
         });
       });
 
-      // Reset progress button (no confirm() dialog per sandbox rules)
-      const resetBtn = document.getElementById("reset-progress-btn");
-      let resetConfirming = false;
-      resetBtn.addEventListener("click", () => {
-        if (!resetConfirming) {
-          resetConfirming = true;
-          resetBtn.textContent = "再次点击确认清空";
-          resetBtn.classList.add("text-rose-400", "font-semibold");
-          setTimeout(() => {
-            resetConfirming = false;
-            resetBtn.textContent = "重置打卡";
-            resetBtn.classList.remove("text-rose-400", "font-semibold");
-          }, 3000);
-        } else {
-          solvedSet.clear();
-          saveProgress();
-          updateProgressBar();
-          renderProblems();
-          resetConfirming = false;
-          resetBtn.textContent = "重置打卡";
-          resetBtn.classList.remove("text-rose-400", "font-semibold");
-        }
-      });
+      updateProgress();
+    }
 
-      // Tab switching
-      const tabProblems = document.getElementById("tab-btn-problems");
-      const tabStrategy = document.getElementById("tab-btn-strategy");
-      const viewProblems = document.getElementById("view-problems");
-      const viewStrategy = document.getElementById("view-strategy");
-
-      tabProblems.addEventListener("click", () => {
-        viewProblems.classList.remove("hidden");
-        viewStrategy.classList.add("hidden");
-        tabProblems.className = "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white shadow-sm transition-all";
-        tabStrategy.className = "px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all";
-      });
-
-      const tabCpp = document.getElementById("tab-btn-cpp");
-      const viewCpp = document.getElementById("view-cpp");
-      const btnJumpLv0 = document.getElementById("btn-jump-lv0");
-
-      function switchTab(target) {
-        viewProblems.classList.add("hidden");
-        viewStrategy.classList.add("hidden");
-        viewCpp.classList.add("hidden");
-
-        tabProblems.className = "px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all";
-        tabCpp.className = "px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1.5";
-        tabStrategy.className = "px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all";
-
-        if (target === "problems") {
-          viewProblems.classList.remove("hidden");
-          tabProblems.className = "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white shadow-sm transition-all";
-        } else if (target === "cpp") {
-          viewCpp.classList.remove("hidden");
-          tabCpp.className = "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5";
-        } else if (target === "strategy") {
-          viewStrategy.classList.remove("hidden");
-          tabStrategy.className = "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white shadow-sm transition-all";
-        }
-      }
-
-      tabProblems.addEventListener("click", () => switchTab("problems"));
-      tabCpp.addEventListener("click", () => switchTab("cpp"));
-      tabStrategy.addEventListener("click", () => switchTab("strategy"));
-
-      btnJumpLv0.addEventListener("click", () => {
-        document.getElementById("difficulty-filter").value = "0";
-        switchTab("problems");
-        renderProblems();
-      });
-
-      // Quick Start Modal Logic (finding the lowest unsolved difficulty problem)
-      const modal = document.getElementById("quickstart-modal");
-      const btnQuickNext = document.getElementById("btn-quick-next");
-      const btnCloseModal = document.getElementById("btn-close-modal");
-      const btnModalToList = document.getElementById("btn-modal-to-list");
-      const modalContent = document.getElementById("modal-recommendation-content");
-
-      function openNextProblemModal() {
-        // Find first unsolved problem sorted by difficultyScore ascending
-        const sorted = [...PROBLEMS_DATA].sort((a, b) => a.diffScore - b.diffScore);
-        const nextProb = sorted.find(p => !solvedSet.has(p.id)) || sorted[0];
-
-        modalContent.innerHTML = `
-          <div class="p-4 rounded-xl bg-indigo-50/80 border border-indigo-100 space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-xs font-semibold badge-lvl-${nextProb.diffLevel}">
-                ${nextProb.diffLabel}
-              </span>
-            </div>
-            <div class="text-base font-bold text-slate-900">
-              ${nextProb.ccfCode}
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              ${nextProb.note}
-            </p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-            <a href="${nextProb.luoguUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-between transition-colors">
-              <span>🏔️ 洛谷：${nextProb.luoguTitle.split(" ")[0]}</span>
-              <span>去刷题 ↗</span>
-            </a>
-            <a href="${nextProb.luoguUrl2}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-between transition-colors">
-              <span>🏔️ 同类型：${nextProb.luoguTitle2.split(" ")[0]}</span>
-              <span>去刷题 ↗</span>
-            </a>
-          </div>
-        `;
-        modal.classList.remove("hidden");
-      }
-
-      btnQuickNext.addEventListener("click", openNextProblemModal);
-
-      btnCloseModal.addEventListener("click", () => {
-        modal.classList.add("hidden");
-      });
-
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) {
-          modal.classList.add("hidden");
-        }
-      });
-
-      btnModalToList.addEventListener("click", () => {
-        modal.classList.add("hidden");
-        switchTab("problems");
+    document.querySelectorAll(".btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        render();
       });
     });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      render();
+    });
+
+    render();
   </script>
-
-  <!-- Quick Start Drawer / Modal -->
-  <div id="quickstart-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">⚡</span>
-          <h3 class="text-base font-bold text-slate-900">快速开始：继续你的备考</h3>
-        </div>
-        <button id="btn-close-modal" type="button" class="text-slate-400 hover:text-slate-600 text-lg font-bold p-1">&times;</button>
-      </div>
-
-      <div id="modal-recommendation-content" class="space-y-3">
-        <!-- Dynamically filled with next problem info -->
-      </div>
-
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
-        <button id="btn-modal-to-list" type="button" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
-          查看完整题单
-        </button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
